@@ -6,7 +6,7 @@ Batch-restore old photos (remove dust, scratches, grain and color casts, fix exp
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env          # then put your GEMINI_API_KEY in .env
+cp .env.example .env          # then put your GEMINI_API_KEY in .env (key must have billing enabled, see below)
 python batch_restore.py "C:\path\to\photos"   # or drag folders onto batch_restore.bat
 ```
 
@@ -27,8 +27,44 @@ Restored images land next to the originals as `<name>_restored.png`.
 ## Requirements
 
 - Python 3.10+
-- A Gemini API key with access to the Batch API and the image model set in `MODEL_ID`
+- A Gemini API key from Google AI Studio **on a project with billing enabled** (see [Getting a Gemini API key](#getting-a-gemini-api-key-with-billing))
 - Packages: `google-genai`, `pillow`, `python-dotenv`
+
+## Getting a Gemini API key (with billing)
+
+The script needs a Gemini API key from **Google AI Studio**, and that key's project **must be linked to a billing account**. The free tier only covers some models at low rate limits; the image model and the Batch API this script uses require the paid tier, so a key without billing will be rejected.
+
+### 1. Create the key
+
+1. Go to [Google AI Studio](https://aistudio.google.com) and sign in with your Google account. Accept the Terms of Service if asked.
+2. Open the **API keys** page ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)).
+   - **First time here?** AI Studio creates a default Google Cloud project and an API key for you automatically.
+   - **Already have Google Cloud projects?** AI Studio won't create a default one. Either click **Create API key** and pick/create a project in the dialog, or go to **Projects → Import projects**, select your existing Cloud project, then create the key in it.
+3. Click **Create API key**, choose the project, and copy the key.
+
+> If **Create API key** is greyed out with *"You do not have permission to create a key in this project"*, your account lacks permissions in that project (common with company/organization Google accounts). Create a new project that is not under an organization and make the key there.
+
+### 2. Link a billing account (required)
+
+1. On the **API keys** or **Projects** page in AI Studio, find your project. The **Billing Tier** column shows *Free* for projects without billing.
+2. Click **Set up billing** next to that project.
+3. Pick an existing Google Cloud billing account, or create one and add a payment method (credit card).
+4. Complete the payment step. New accounts are usually put on **Prepay**: you buy credits up front (minimum about US$10) and usage is deducted from that balance. Some accounts can choose **Postpay** (billed monthly) instead.
+5. Back on the Projects page, the project should now show a paid tier (e.g. *Tier 1*).
+
+Things to know:
+
+- On **Prepay**, when your credit balance reaches zero, **every API key linked to that billing account stops working** until you add credits. You can turn on auto-reload (with a monthly limit) on the AI Studio **Billing** page.
+- Watch spend under **Dashboard → Usage** in AI Studio. The cost the script prints at the end is only an estimate.
+- Treat the key like a password: anyone who has it can spend your credits. Keep it only in `.env` (which is git-ignored) and never commit it. If it leaks, delete it in AI Studio and create a new one.
+
+### 3. Put the key in `.env`
+
+```
+GEMINI_API_KEY=your-key-here
+```
+
+Official docs: [Using Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key) · [Gemini API billing](https://ai.google.dev/gemini-api/docs/billing)
 
 ## Setup
 
