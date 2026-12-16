@@ -12,6 +12,17 @@ python batch_restore.py "C:\path\to\photos"   # or drag folders onto batch_resto
 
 Restored images land next to the originals as `<name>_restored.png`.
 
+## Before / after
+
+Real scans of old 35 mm film, run through the script with the default prompt.
+
+| Before | After |
+|---|---|
+| ![Grotto, before: strong green cast, film edge and dust](docs/examples/img084_before.jpg) | ![Grotto, after](docs/examples/img084_after.jpg) |
+| ![Painting in a museum, before: blurry, faded, scratched](docs/examples/img115_before.jpg) | ![Painting in a museum, after](docs/examples/img115_after.jpg) |
+| ![Venice lagoon, before: window grille, haze, scratches](docs/examples/img267_before.jpg) | ![Venice lagoon, after](docs/examples/img267_after.jpg) |
+| ![Venice rooftops, before: green/yellow cast, scratches](docs/examples/img269_before.jpg) | ![Venice rooftops, after](docs/examples/img269_after.jpg) |
+
 ---
 
 ## What it does
