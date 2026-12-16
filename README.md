@@ -23,6 +23,8 @@ Real scans of old 35 mm film, run through the script with the default prompt.
 | ![Venice lagoon, before: window grille, haze, scratches](docs/examples/img267_before.jpg) | ![Venice lagoon, after](docs/examples/img267_after.jpg) |
 | ![Venice rooftops, before: green/yellow cast, scratches](docs/examples/img269_before.jpg) | ![Venice rooftops, after](docs/examples/img269_after.jpg) |
 
+> **Heads-up: Gemini can invent missing content.** This is generative restoration, not a filter. When part of a photo is missing or unreadable, the model may fill it in with plausible but made-up detail. In the grotto example above, about half of the original frame is burned-out film edge; the left side of the "after" image (façade, niche, windows) was reconstructed by the model, not recovered from the negative. The same goes for faces, text and fine detail in blurry areas. Always compare against the original, and keep the originals.
+
 ---
 
 ## What it does
@@ -135,5 +137,6 @@ Request settings (in `build_jsonl_manifest`): output size `1K`, thinking level `
 
 ## Notes
 
+- Results are AI-generated: areas that are missing, damaged or blurry in the original may be filled with invented detail (see [Before / after](#before--after)). Don't treat restored images as documentary records.
 - Cost figures are estimates from the token counts Gemini reports and the prices in the script; check current Gemini pricing.
 - Never commit your `.env`; it is listed in `.gitignore`.
